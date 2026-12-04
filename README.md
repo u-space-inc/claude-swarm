@@ -2,7 +2,7 @@
 
 Claude Code の agent teams を使った `/swarm` スキルです。タスクを名前付きワーカーのチームに分割して並列に進め、別のエージェント（verifier）が差分とテストを確認して差し戻します。メンバーは共有ボードを通じて連携します。
 
-> 状態: v0.1.0。実際の Claude Code 上での動作確認はこれからです。
+> v0.1.0（初期版）。実機での検証は進行中です。不具合や改善案は Issue でお知らせください。
 
 ## 必要なもの
 
@@ -20,17 +20,26 @@ agent teams は実験的機能で、初期状態では無効です。`~/.claude/
 
 ## インストール
 
-```bash
-# すべてのプロジェクトで使う
-mkdir -p ~/.claude/skills/swarm
-curl -fsSL https://raw.githubusercontent.com/u-space-inc/claude-swarm/main/skills/swarm/SKILL.md -o ~/.claude/skills/swarm/SKILL.md
+リポジトリをスキル用ディレクトリに clone します。ディレクトリ名の `swarm` がコマンド名になります。
 
-# このリポジトリだけで使う（チームと共有）
-mkdir -p .claude/skills/swarm
-cp skills/swarm/SKILL.md .claude/skills/swarm/SKILL.md
+```bash
+git clone https://github.com/u-space-inc/claude-swarm ~/.claude/skills/swarm
 ```
 
-プラグインとして入れることもできますが、その場合コマンド名は `/swarm:swarm` になります。
+これですべてのプロジェクトで `/swarm` が使えます。実行中のセッションには `/reload-skills` で反映されます。
+
+更新するとき:
+
+```bash
+git -C ~/.claude/skills/swarm pull
+```
+
+特定のリポジトリだけで使い、チームと共有したい場合は、`SKILL.md` をそのリポジトリにコピーしてコミットします。
+
+```bash
+mkdir -p .claude/skills/swarm
+cp ~/.claude/skills/swarm/SKILL.md .claude/skills/swarm/SKILL.md
+```
 
 ## 使い方
 
@@ -63,3 +72,7 @@ cp skills/swarm/SKILL.md .claude/skills/swarm/SKILL.md
 - agent teams の制限をそのまま引き継ぎます（セッション再開時にメンバーが復元されない、タスクの完了マークが遅れることがある、など）。
 - ワーカーは同じワークスペースを共有します。担当ファイルが重ならない分割が前提で、密結合な変更には向きません。
 - メンバーごとに独立したセッションが動くため、通常の会話よりトークン消費が大きくなります。まず小さい範囲で試してください。
+
+## ライセンス
+
+[MIT](LICENSE)
