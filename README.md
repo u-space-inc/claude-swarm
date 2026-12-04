@@ -23,7 +23,7 @@ agent teams は実験的機能で、初期状態では無効です。`~/.claude/
 ```bash
 # すべてのプロジェクトで使う
 mkdir -p ~/.claude/skills/swarm
-curl -fsSL https://raw.githubusercontent.com/<owner>/<repo>/main/skills/swarm/SKILL.md -o ~/.claude/skills/swarm/SKILL.md
+curl -fsSL https://raw.githubusercontent.com/u-space-inc/claude-swarm/main/skills/swarm/SKILL.md -o ~/.claude/skills/swarm/SKILL.md
 
 # このリポジトリだけで使う（チームと共有）
 mkdir -p .claude/skills/swarm
